@@ -471,31 +471,11 @@ main.band{padding-top:6px;padding-bottom:6px}footer.band{padding-top:0}
 <footer class="band">
 <details id="mentions"><summary>Mentions légales</summary>
 <ul>
-<li><b>Éditeur</b> : tonton-deco (pseudonyme), à titre non professionnel. Appli gratuite, sans publicité.</li>
+<li><b>Éditeur</b> : tonton-deco (pseudonyme), à titre non professionnel. Sans publicité.</li>
 <li><b>Hébergeur</b> : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service GitHub Pages). <a href="https://support.github.com/contact" target="_blank" rel="noopener" style="color:var(--aqua)">Contacter GitHub</a> : par écrit seulement, GitHub n'a pas d'assistance téléphonique.</li>
-<li><b>Licence</b> : appli (code, textes, visuels) et support d'étude « Comprendre la décompression moderne » sous <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" target="_blank" rel="noopener" style="color:var(--aqua)">CC BY-NC-ND 4.0</a> : partage permis hors usage commercial, en citant l'auteur, sans diffuser de version modifiée. Les versions de l'appli publiées jusqu'à la v184 gardent la licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener" style="color:var(--aqua)">CC BY-NC 4.0</a>.</li>
+<li><b>Licence</b> : © 2026 Tonton Déco, tous droits réservés, pour ce site, l'appli (code, textes, visuels) et le support d'étude « Comprendre la décompression moderne ». L'appli et le support sont en préparation et ne sont pas accessibles au public. Les versions déjà diffusées gardent leur licence : <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener" style="color:var(--aqua)">CC BY-NC 4.0</a> pour l'appli jusqu'à la v184, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" target="_blank" rel="noopener" style="color:var(--aqua)">CC BY-NC-ND 4.0</a> pour les versions suivantes de l'appli, jusqu'à la v266, et pour le support jusqu'à la 4.23.</li>
 <li><b>Images du décor</b> : générées par intelligence artificielle (ChatGPT, d'OpenAI), puis retouchées et assemblées.</li>
-<li><b>Vos données</b> : ni compte, ni cookie. Vos réglages et le numéro du support que vous avez téléchargé restent enregistrés sur votre appareil : ils ne sont pas envoyés. Comme hébergeur, GitHub <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener" style="color:var(--aqua)">enregistre l'adresse IP des visiteurs</a> pour des raisons de sécurité.</li>
+<li><b>Vos données</b> : ni compte, ni cookie, ni compteur de visites. Comme hébergeur, GitHub <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener" style="color:var(--aqua)">enregistre l'adresse IP des visiteurs</a> pour des raisons de sécurité.</li>
 </ul></details>
 </footer>
-<script>
-// Compteur GoatCounter, sans script tiers, commun à l'appli et à la page des vidéos : une requête /count par événement (paramètres : https://www.goatcounter.com/help/pixel).
-// Seulement sur le site public ; un échec (hors ligne, bloqueur) est sans effet. 'skipgc' est la clé d'exclusion de GoatCounter.
-const compteur = (() => {
-  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
-  const off = () => store('skipgc') === 't';
-  const muet = () => off() || navigator.webdriver || !navigator.onLine || location.hostname !== 'tontondeco-plongee.fr' || window.top !== window;
-  const count = (path, title, event) => {
-    if (muet()) return;
-    const from = document.referrer && new URL(document.referrer).host !== location.host ? document.referrer : '';
-    const q = new URLSearchParams({ p: path, t: title, r: event ? '' : from, rnd: Math.random().toString(36).slice(2, 7) });
-    if (event) q.set('e', 'true');
-    try { navigator.sendBeacon('https://tonton-deco.goatcounter.com/count?' + q); } catch (e) { /* sans effet */ }
-  };
-  /* Téléchargements du support : un clic sur un lien « download ». Le total n'est affiché qu'au-delà de 100, et seulement si GoatCounter autorise sa lecture (réglage du compte). */
-  const afficher = n => { if (n > 100) document.querySelectorAll('.telech').forEach(e => { e.textContent = ` · ${n.toLocaleString('fr-FR')} téléchargements`; e.hidden = false; }); };
-  document.addEventListener('click', e => { if (e.target.closest('a[download]')) count('support', 'Téléchargement du support', true); });
-  if (!muet()) fetch('https://tonton-deco.goatcounter.com/counter/support.json').then(r => r.ok ? r.json() : 0).then(r => { if (r) afficher(+String(r.count).replace(/\D/g, '')); }).catch(() => {});
-  return { store, off, count, afficher };
-})();
-</script></body></html>
+</body></html>
